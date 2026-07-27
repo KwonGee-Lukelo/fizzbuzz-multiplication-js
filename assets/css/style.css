@@ -192,6 +192,42 @@ a {
   }
 }
 
+.tables__container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tables__card {
+  flex: 1 1 100%;
+  min-width: 0;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.tables__card-title {
+  color: var(--color-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+
+.tables__card-content {
+  min-height: 4rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(248, 250, 252, 0.9);
+  border: 1px dashed rgba(37, 99, 235, 0.2);
+}
+
+@media (min-width: 768px) {
+  .tables__card {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+}
+
 .footer {
   margin-top: var(--space-3);
   padding: var(--space-3) var(--space-4);
