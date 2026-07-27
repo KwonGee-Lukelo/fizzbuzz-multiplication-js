@@ -168,6 +168,30 @@ a {
   background-color: rgba(248, 250, 252, 0.8);
 }
 
+.fizz,
+.buzz,
+.fizzbuzz {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .fizz,
+  .buzz,
+  .fizzbuzz {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .fizz,
+  .buzz,
+  .fizzbuzz {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
 .footer {
   margin-top: var(--space-3);
   padding: var(--space-3) var(--space-4);
