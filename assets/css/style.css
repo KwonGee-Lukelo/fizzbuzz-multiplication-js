@@ -39,6 +39,7 @@ body {
   color: var(--color-text);
   line-height: 1.5;
   min-height: 100vh;
+  padding-top: 5.5rem;
 }
 
 img {
@@ -67,10 +68,19 @@ a {
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
   margin-bottom: var(--space-3);
   text-align: center;
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
 }
 
 .header__title {
@@ -87,25 +97,46 @@ a {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-1);
   padding: var(--space-2);
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-3);
 }
 
 .nav__link {
+  position: relative;
   color: var(--color-primary);
   font-weight: 600;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.35rem;
+  width: calc(100% - 1.5rem);
+  height: 2px;
+  background-color: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
 }
 
 .nav__link:hover,
 .nav__link:focus-visible {
-  background-color: rgba(37, 99, 235, 0.1);
   color: var(--color-dark);
+  transform: translateY(-1px);
+}
+
+.nav__link:hover::after,
+.nav__link:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .main {
@@ -152,6 +183,12 @@ a {
 @media (min-width: 768px) {
   .page {
     padding: var(--space-6) 0;
+  }
+
+  .header {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
   }
 
   .nav {
