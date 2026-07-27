@@ -5,11 +5,11 @@ function generateFizzBuzz(limit = 100) {
   // Loop from 1 to the chosen limit.
   for (let i = 1; i <= limit; i += 1) {
     if (i % 3 === 0 && i % 5 === 0) {
-      values.push('FizzBuzz');
+      values.push("FizzBuzz");
     } else if (i % 3 === 0) {
-      values.push('Fizz');
+      values.push("Fizz");
     } else if (i % 5 === 0) {
-      values.push('Buzz');
+      values.push("Buzz");
     } else {
       values.push(i);
     }
@@ -19,7 +19,7 @@ function generateFizzBuzz(limit = 100) {
 }
 
 // Build the HTML content for the FizzBuzz display.
-function renderFizzBuzz(containerId = 'fizzbuzz-content') {
+function renderFizzBuzz(containerId = "fizzbuzz-content") {
   const container = document.getElementById(containerId);
 
   if (!container) {
@@ -30,22 +30,22 @@ function renderFizzBuzz(containerId = 'fizzbuzz-content') {
 
   const html = values
     .map((value) => {
-      let className = 'fizz';
+      let className = "fizz";
 
-      if (value === 'Buzz') {
-        className = 'buzz';
-      } else if (value === 'FizzBuzz') {
-        className = 'fizzbuzz';
+      if (value === "Buzz") {
+        className = "buzz";
+      } else if (value === "FizzBuzz") {
+        className = "fizzbuzz";
       }
 
       return `<div class="${className}">${value}</div>`;
     })
-    .join('');
+    .join("");
 
   container.innerHTML = html;
 }
 
 // Render the FizzBuzz content once the page has loaded.
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   renderFizzBuzz();
 });
