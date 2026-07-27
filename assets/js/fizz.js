@@ -18,6 +18,23 @@ function generateFizzBuzz(limit = 100) {
   return values;
 }
 
+// Determine the visual style for each FizzBuzz item.
+function getFizzBuzzClassName(value) {
+  if (value === "Fizz") {
+    return "fizz";
+  }
+
+  if (value === "Buzz") {
+    return "buzz";
+  }
+
+  if (value === "FizzBuzz") {
+    return "fizzbuzz";
+  }
+
+  return "fizz";
+}
+
 // Build the HTML content for the FizzBuzz display.
 function renderFizzBuzz(containerId = "fizzbuzz-content") {
   const container = document.getElementById(containerId);
@@ -29,16 +46,16 @@ function renderFizzBuzz(containerId = "fizzbuzz-content") {
   const values = generateFizzBuzz();
 
   const html = values
-    .map((value) => {
-      let className = "fizz";
+    .map((value, index) => {
+      const className = getFizzBuzzClassName(value);
+      const originalNumber = index + 1;
 
-      if (value === "Buzz") {
-        className = "buzz";
-      } else if (value === "FizzBuzz") {
-        className = "fizzbuzz";
-      }
-
-      return `<div class="${className}">${value}</div>`;
+      return `
+        <article class="fizzbuzz__card ${className}">
+          <span class="fizzbuzz__value">${value}</span>
+          <span class="fizzbuzz__meta">#${originalNumber}</span>
+        </article>
+      `;
     })
     .join("");
 
